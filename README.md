@@ -80,8 +80,9 @@ and invalid values give zero extension without an overflow. These are offline
 typed-input regressions, not a new model/SUMO evaluation. The existing three-tick
 example and course-log numbers remain unchanged; see
 [intent-type-checks.json](docs/intent-type-checks.json), a dated snapshot from
-2026-10-12 at commit `1a0ea4c` (the suite had 25 tests then; the current count is
-the one in Quick start).
+2026-10-12. Its `base_commit` `1a0ea4c` is the commit the change started from
+(16 tests); the 25 tests it records are the suite as committed in `a06c0d8`
+(the current count is the one in Quick start).
 
 **Think-tag parsing (2026-11-03):** `extract_json_text` used to loop forever,
 with the text growing on every pass, when a `</think>` came before a `<think>`.
