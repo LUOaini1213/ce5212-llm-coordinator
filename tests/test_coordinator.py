@@ -25,6 +25,20 @@ from coordinator.snapshot import EdgeState, NetworkSnapshot
 from scripts import check_public_tree, mock_compare, recount_approvals
 
 
+def setUpModule():
+    """Fail the whole module fast if think-tag stripping can loop again.
+
+    mock_compare's canned replies include a reversed think tag and run
+    in-process, before the time-bounded ParseTests; without this guard a
+    regression would hang the suite until the CI job timeout.
+    """
+    code = "from coordinator.parse import parse_json; parse_json('</think> <think>', None)"
+    try:
+        subprocess.run([sys.executable, "-c", code], cwd=ROOT, check=True, timeout=10)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("coordinator.parse loops on a reversed think tag") from exc
+
+
 def _snap(**kwargs) -> NetworkSnapshot:
     edges = kwargs.pop(
         "edges",
